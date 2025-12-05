@@ -1,0 +1,444 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+		"name": "AgroX Plant Hybridization API",
+		"description": "Complete API collection for the Plant Hybridization Prediction System. This API provides endpoints for plant analysis, compatibility prediction, cluster analysis, and statistical insights.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "12345678"
+	},
+	"item": [
+		{
+			"name": "Health & Status",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"health"
+							]
+						},
+						"description": "Check if the API is running and get basic statistics about total plants and clusters."
+					},
+					"response": []
+				},
+				{
+					"name": "Global Statistics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/stats",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"stats"
+							]
+						},
+						"description": "Get comprehensive statistics about the entire dataset including cluster sizes, climate zone distribution, and average hybridization scores."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for checking API health and getting global statistics"
+		},
+		{
+			"name": "Plant Search & Discovery",
+			"item": [
+				{
+					"name": "Get All Plants",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/plants",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"plants"
+							]
+						},
+						"description": "Retrieve a sorted list of all plant genus names in the database."
+					},
+					"response": []
+				},
+				{
+					"name": "Search Plants",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/plants/search?q=ace",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"plants",
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "ace",
+									"description": "Search query (case-insensitive partial match)"
+								}
+							]
+						},
+						"description": "Search for plants by partial name match. The search is case-insensitive."
+					},
+					"response": []
+				},
+				{
+					"name": "Search Plants - Rosa",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/plants/search?q=rosa",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"plants",
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "rosa"
+								}
+							]
+						},
+						"description": "Example search for plants containing 'rosa'"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for discovering and searching plants"
+		},
+		{
+			"name": "Plant Analysis",
+			"item": [
+				{
+					"name": "Analyze Single Plant",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/analyze/Abies?top_k=3",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"analyze",
+								"Abies"
+							],
+							"query": [
+								{
+									"key": "top_k",
+									"value": "3",
+									"description": "Number of nearest neighbors to return (default: 3)"
+								}
+							]
+						},
+						"description": "Get detailed analysis of a single plant including cluster assignment, hybridization score, climate zone, features, and nearest neighbors."
+					},
+					"response": []
+				},
+				{
+					"name": "Analyze Plant - Rosa",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/analyze/Rosa?top_k=5",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"analyze",
+								"Rosa"
+							],
+							"query": [
+								{
+									"key": "top_k",
+									"value": "5"
+								}
+							]
+						},
+						"description": "Example analysis of Rosa with 5 nearest neighbors"
+					},
+					"response": []
+				},
+				{
+					"name": "Analyze Plant - Quercus",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/analyze/Quercus",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"analyze",
+								"Quercus"
+							]
+						},
+						"description": "Example analysis with default top_k=3"
+					},
+					"response": []
+				},
+				{
+					"name": "Batch Analyze Plants",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"plants\": [\"Rosa\", \"Abies\", \"Quercus\"]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/batch/analyze",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"batch",
+								"analyze"
+							]
+						},
+						"description": "Analyze multiple plants in a single request. Returns detailed information for each plant."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for analyzing individual and multiple plants"
+		},
+		{
+			"name": "Plant Comparison",
+			"item": [
+				{
+					"name": "Compare Two Plants",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"plant_a\": \"Rosa\",\n  \"plant_b\": \"Prunus\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/compare",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"compare"
+							]
+						},
+						"description": "Calculate the Euclidean distance and compatibility between two plants. Compatibility levels:\n- High: Distance < 2.0 (same cluster) OR < 3.0 (different clusters)\n- Medium: Distance < 4.0 (same cluster)\n- Low: All other cases"
+					},
+					"response": []
+				},
+				{
+					"name": "Compare Plants - Different Families",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"plant_a\": \"Abies\",\n  \"plant_b\": \"Quercus\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/compare",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"compare"
+							]
+						},
+						"description": "Example comparison of plants from different families"
+					},
+					"response": []
+				},
+				{
+					"name": "Compare Plants - Same Family",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"plant_a\": \"Rosa\",\n  \"plant_b\": \"Fragaria\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/compare",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"compare"
+							]
+						},
+						"description": "Example comparison of plants from the same family (Rosaceae)"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for comparing plants and determining hybridization compatibility"
+		},
+		{
+			"name": "Cluster Analysis",
+			"item": [
+				{
+					"name": "Get Cluster 0 Info",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/cluster/0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"cluster",
+								"0"
+							]
+						},
+						"description": "Get all plants in cluster 0 with statistics including plant count, average hybridization score, and climate zone distribution."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Cluster 5 Info",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/cluster/5",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"cluster",
+								"5"
+							]
+						},
+						"description": "Example cluster query for cluster 5"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Cluster 12 Info",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/cluster/12",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"cluster",
+								"12"
+							]
+						},
+						"description": "Example cluster query for cluster 12"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Cluster 17 Info",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/cluster/17",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"cluster",
+								"17"
+							]
+						},
+						"description": "Example cluster query for the last cluster (cluster 17)"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for exploring plant clusters and their characteristics"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5001",
+			"type": "string"
+		}
+	]
+}
